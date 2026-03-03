@@ -3,362 +3,276 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TechPulse - テクノロジー情報ポータル</title>
+<title>TechPulse — テック情報ポータル</title>
 <style>
-* { margin: 0; padding: 0; box-sizing: border-box; }
-:root {
-  --primary: #2563eb;
-  --primary-dark: #1d4ed8;
-  --accent: #f59e0b;
-  --bg: #f8fafc;
-  --card: #ffffff;
-  --text: #1e293b;
-  --text-light: #64748b;
-  --border: #e2e8f0;
-}
-body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Hiragino Sans', sans-serif; color: var(--text); background: var(--bg); line-height: 1.6; }
-a { color: var(--primary); text-decoration: none; }
-a:hover { text-decoration: underline; }
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--fg:#111;--fg2:#555;--fg3:#999;--bg:#fff;--bg2:#f5f5f0;--accent:#c33;--border:#ddd;--serif:"Georgia","Times New Roman","Hiragino Mincho ProN",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI","Hiragino Sans",sans-serif}
+body{font-family:var(--sans);color:var(--fg);background:var(--bg);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--fg);text-decoration:none}
+a:hover{color:var(--accent)}
+img{max-width:100%;display:block}
 
 /* Header */
-.header {
-  background: var(--card);
-  border-bottom: 1px solid var(--border);
-  position: sticky; top: 0; z-index: 100;
-}
-.header-inner {
-  max-width: 1200px; margin: 0 auto; padding: 0 1rem;
-  display: flex; align-items: center; justify-content: space-between; height: 64px;
-}
-.logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); }
-.logo span { color: var(--accent); }
-nav { display: flex; gap: 1.5rem; }
-nav a { color: var(--text); font-size: 0.9rem; font-weight: 500; }
-nav a:hover { color: var(--primary); text-decoration: none; }
-.hamburger { display: none; background: none; border: none; font-size: 1.5rem; cursor: pointer; }
+.header{border-bottom:1px solid var(--border);padding:1.25rem 0}
+.wrap{max-width:960px;margin:0 auto;padding:0 1.5rem}
+.header .wrap{display:flex;align-items:center;justify-content:space-between}
+.logo{font-family:var(--serif);font-size:1.75rem;font-weight:700;letter-spacing:-0.02em}
+.logo em{font-style:normal;color:var(--accent)}
+nav{display:flex;gap:1.75rem;font-size:0.875rem}
+nav a{color:var(--fg2);font-weight:500;text-transform:uppercase;letter-spacing:0.05em}
+nav a:hover{color:var(--fg)}
+.hamburger{display:none;background:none;border:none;font-size:1.25rem;cursor:pointer;color:var(--fg2)}
 
 /* Hero */
-.hero {
-  background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
-  color: white; padding: 4rem 1rem; text-align: center;
-}
-.hero h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
-.hero p { font-size: 1.1rem; opacity: 0.9; max-width: 600px; margin: 0 auto 2rem; }
-.hero-cta {
-  display: inline-block; background: var(--accent); color: #1e293b;
-  padding: 0.75rem 2rem; border-radius: 8px; font-weight: 700; font-size: 1rem;
-  transition: transform 0.2s;
-}
-.hero-cta:hover { transform: translateY(-2px); text-decoration: none; }
+.hero{padding:4rem 0 3rem;border-bottom:1px solid var(--border)}
+.hero h1{font-family:var(--serif);font-size:2.5rem;font-weight:700;line-height:1.25;letter-spacing:-0.02em;max-width:680px}
+.hero .lead{font-size:1.125rem;color:var(--fg2);margin-top:1rem;max-width:560px}
+.hero .date{font-size:0.8rem;color:var(--fg3);margin-top:1.5rem;text-transform:uppercase;letter-spacing:0.08em}
 
-/* Section */
-.section { max-width: 1200px; margin: 0 auto; padding: 3rem 1rem; }
-.section-title {
-  font-size: 1.5rem; font-weight: 700; margin-bottom: 2rem;
-  padding-bottom: 0.5rem; border-bottom: 3px solid var(--primary);
-  display: inline-block;
-}
+/* Featured */
+.featured{padding:3rem 0;border-bottom:1px solid var(--border)}
+.section-label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--fg3);font-weight:600;margin-bottom:1.5rem}
+.featured-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.featured-main{grid-row:span 2}
+.featured-main .thumb{width:100%;aspect-ratio:3/2;background:var(--bg2);border-radius:4px;margin-bottom:1rem;overflow:hidden}
+.featured-main .thumb img{width:100%;height:100%;object-fit:cover}
+.featured-main h2{font-family:var(--serif);font-size:1.5rem;line-height:1.3;letter-spacing:-0.01em}
+.featured-main h2 a:hover{color:var(--accent)}
+.featured-main .excerpt{color:var(--fg2);font-size:0.95rem;margin-top:0.5rem}
+.featured-side{display:flex;gap:1rem;padding-bottom:1.5rem;border-bottom:1px solid #eee}
+.featured-side:last-child{border-bottom:none;padding-bottom:0}
+.featured-side .side-thumb{width:120px;height:80px;background:var(--bg2);border-radius:3px;flex-shrink:0}
+.featured-side h3{font-family:var(--serif);font-size:1rem;line-height:1.4}
+.featured-side .meta{font-size:0.775rem;color:var(--fg3);margin-top:0.25rem}
 
-/* News Grid */
-.news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.5rem; }
-.news-card {
-  background: var(--card); border-radius: 12px; overflow: hidden;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.2s, transform 0.2s;
-}
-.news-card:hover { box-shadow: 0 8px 24px rgba(0,0,0,0.12); transform: translateY(-2px); }
-.news-thumb {
-  height: 200px; background: linear-gradient(135deg, #667eea, #764ba2);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 3rem; color: white;
-}
-.news-card:nth-child(2) .news-thumb { background: linear-gradient(135deg, #f093fb, #f5576c); }
-.news-card:nth-child(3) .news-thumb { background: linear-gradient(135deg, #4facfe, #00f2fe); }
-.news-card:nth-child(4) .news-thumb { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-.news-card:nth-child(5) .news-thumb { background: linear-gradient(135deg, #fa709a, #fee140); }
-.news-card:nth-child(6) .news-thumb { background: linear-gradient(135deg, #a18cd1, #fbc2eb); }
-.news-body { padding: 1.25rem; }
-.news-meta { display: flex; gap: 0.75rem; font-size: 0.8rem; color: var(--text-light); margin-bottom: 0.5rem; }
-.news-tag {
-  background: #eff6ff; color: var(--primary); padding: 0.15rem 0.5rem;
-  border-radius: 4px; font-size: 0.75rem; font-weight: 600;
-}
-.news-body h3 { font-size: 1.1rem; margin-bottom: 0.5rem; }
-.news-body p { font-size: 0.9rem; color: var(--text-light); }
+/* Article List */
+.articles{padding:3rem 0;border-bottom:1px solid var(--border)}
+.article-list{list-style:none}
+.article-item{padding:1.25rem 0;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.article-item:last-child{border-bottom:none}
+.article-item h3{font-family:var(--serif);font-size:1.05rem;font-weight:400;flex:1}
+.article-item h3 a:hover{color:var(--accent)}
+.article-item .tag{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--fg3);white-space:nowrap;border:1px solid var(--border);padding:0.15rem 0.5rem;border-radius:2px}
+.article-item .date{font-size:0.8rem;color:var(--fg3);white-space:nowrap}
 
-/* Categories */
-.cat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
-.cat-card {
-  background: var(--card); border-radius: 12px; padding: 1.5rem; text-align: center;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08); transition: box-shadow 0.2s, transform 0.2s; cursor: pointer;
-}
-.cat-card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.12); transform: translateY(-2px); }
-.cat-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
-.cat-card h3 { font-size: 1rem; margin-bottom: 0.25rem; }
-.cat-card p { font-size: 0.8rem; color: var(--text-light); }
-
-/* Features */
-.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem; }
-.feature {
-  background: var(--card); border-radius: 12px; padding: 2rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08); text-align: center;
-}
-.feature-icon { font-size: 2.5rem; margin-bottom: 1rem; }
-.feature h3 { margin-bottom: 0.5rem; }
-.feature p { font-size: 0.9rem; color: var(--text-light); }
-
-/* Testimonials */
-.testimonials { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1.5rem; }
-.testimonial {
-  background: var(--card); border-radius: 12px; padding: 1.5rem;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-left: 4px solid var(--primary);
-}
-.testimonial p { font-style: italic; margin-bottom: 1rem; font-size: 0.95rem; }
-.testimonial-author { display: flex; align-items: center; gap: 0.75rem; }
-.testimonial-avatar {
-  width: 40px; height: 40px; border-radius: 50%;
-  background: var(--primary); color: white; display: flex; align-items: center; justify-content: center;
-  font-weight: 700; font-size: 1rem;
-}
-.testimonial-name { font-weight: 600; font-size: 0.9rem; }
-.testimonial-role { font-size: 0.8rem; color: var(--text-light); }
-.stars { color: var(--accent); margin-bottom: 0.5rem; }
+/* Columns */
+.columns{padding:3rem 0;display:grid;grid-template-columns:1fr 320px;gap:3rem;border-bottom:1px solid var(--border)}
+.col-main h2{font-family:var(--serif);font-size:1.25rem;margin-bottom:1rem}
+.col-main p{color:var(--fg2);font-size:0.95rem;margin-bottom:1rem}
+.sidebar .widget{margin-bottom:2.5rem}
+.sidebar .widget-title{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.12em;color:var(--fg3);font-weight:600;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:1px solid var(--border)}
+.sidebar ul{list-style:none}
+.sidebar li{padding:0.5rem 0;border-bottom:1px solid #eee;font-size:0.9rem}
+.sidebar li:last-child{border-bottom:none}
+.sidebar li a{color:var(--fg2)}
+.sidebar li a:hover{color:var(--accent)}
 
 /* Newsletter */
-.newsletter {
-  background: linear-gradient(135deg, #1e3a8a, #2563eb);
-  color: white; border-radius: 16px; padding: 3rem; text-align: center; margin: 2rem 0;
-}
-.newsletter h2 { font-size: 1.5rem; margin-bottom: 0.5rem; }
-.newsletter p { opacity: 0.9; margin-bottom: 1.5rem; }
-.newsletter-form { display: flex; max-width: 480px; margin: 0 auto; gap: 0.5rem; }
-.newsletter-form input {
-  flex: 1; padding: 0.75rem 1rem; border: none; border-radius: 8px;
-  font-size: 1rem;
-}
-.newsletter-form button {
-  background: var(--accent); color: #1e293b; border: none; padding: 0.75rem 1.5rem;
-  border-radius: 8px; font-weight: 700; cursor: pointer; white-space: nowrap;
-}
+.newsletter{padding:3rem 0;border-bottom:1px solid var(--border);text-align:center}
+.newsletter h2{font-family:var(--serif);font-size:1.5rem;margin-bottom:0.5rem}
+.newsletter p{color:var(--fg2);font-size:0.95rem;margin-bottom:1.5rem}
+.newsletter-form{display:flex;max-width:400px;margin:0 auto;gap:0.5rem}
+.newsletter-form input{flex:1;padding:0.6rem 0.75rem;border:1px solid var(--border);border-radius:3px;font-size:0.9rem;font-family:var(--sans)}
+.newsletter-form input:focus{outline:none;border-color:var(--fg3)}
+.newsletter-form button{background:var(--fg);color:var(--bg);border:none;padding:0.6rem 1.25rem;border-radius:3px;font-size:0.85rem;font-weight:600;cursor:pointer;font-family:var(--sans)}
+.newsletter-form button:hover{background:var(--accent)}
 
 /* Footer */
-.footer {
-  background: #1e293b; color: #94a3b8; padding: 3rem 1rem 1.5rem;
-}
-.footer-inner {
-  max-width: 1200px; margin: 0 auto;
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 2rem;
-}
-.footer h4 { color: white; margin-bottom: 1rem; }
-.footer a { color: #94a3b8; display: block; margin-bottom: 0.5rem; font-size: 0.9rem; }
-.footer a:hover { color: white; }
-.footer-bottom {
-  max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem;
-  border-top: 1px solid #334155; text-align: center; font-size: 0.85rem;
-}
+.footer{padding:2.5rem 0 1.5rem;color:var(--fg3);font-size:0.825rem}
+.footer-inner{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:1rem}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{color:var(--fg3)}
+.footer-links a:hover{color:var(--fg)}
 
 /* Mobile */
-@media (max-width: 768px) {
-  .hamburger { display: block; }
-  nav { display: none; }
-  nav.open { display: flex; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: var(--card); padding: 1rem; border-bottom: 1px solid var(--border); }
-  .hero h1 { font-size: 1.75rem; }
-  .hero { padding: 2.5rem 1rem; }
-  .news-grid { grid-template-columns: 1fr; }
-  .newsletter-form { flex-direction: column; }
+@media(max-width:768px){
+  .hamburger{display:block}
+  nav{display:none}
+  nav.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:var(--bg);padding:1rem 1.5rem;border-bottom:1px solid var(--border);z-index:100}
+  .hero h1{font-size:1.75rem}
+  .featured-grid{grid-template-columns:1fr}
+  .featured-main{grid-row:auto}
+  .columns{grid-template-columns:1fr}
+  .newsletter-form{flex-direction:column}
+  .article-item{flex-direction:column;gap:0.25rem}
 }
 </style>
 </head>
 <body>
 
-<!-- Header -->
 <header class="header">
-  <div class="header-inner">
-    <div class="logo">Tech<span>Pulse</span></div>
-    <button class="hamburger" onclick="document.querySelector('nav').classList.toggle('open')">☰</button>
+  <div class="wrap">
+    <div class="logo">Tech<em>Pulse</em></div>
+    <button class="hamburger" onclick="document.querySelector('nav').classList.toggle('open')">&#8801;</button>
     <nav>
-      <a href="#">ホーム</a>
-      <a href="#">ニュース</a>
-      <a href="#">カテゴリ</a>
-      <a href="#">トレンド</a>
-      <a href="#">お問い合わせ</a>
+      <a href="#">Home</a>
+      <a href="#">News</a>
+      <a href="#">Opinion</a>
+      <a href="#">Startups</a>
+      <a href="#">Dev</a>
+      <a href="#">About</a>
     </nav>
   </div>
 </header>
 
-<!-- Hero -->
 <section class="hero">
-  <h1>テクノロジーの最前線を、<br>あなたの手元に。</h1>
-  <p>AI・プログラミング・スタートアップ・ガジェット——毎日厳選したテック情報をお届けする情報ポータル</p>
-  <a href="#" class="hero-cta">🚀 最新記事を読む</a>
-</section>
-
-<!-- Latest News -->
-<section class="section">
-  <h2 class="section-title">📰 最新ニュース</h2>
-  <div class="news-grid">
-    <article class="news-card">
-      <div class="news-thumb">🤖</div>
-      <div class="news-body">
-        <div class="news-meta"><span class="news-tag">AI</span><span>2026.02.25</span></div>
-        <h3>GPT-5が示す次世代AIの方向性 — マルチモーダル統合の新時代</h3>
-        <p>OpenAIが発表した最新モデルが業界に与えるインパクトとは。専門家の見解をまとめました。</p>
-      </div>
-    </article>
-    <article class="news-card">
-      <div class="news-thumb">⚡</div>
-      <div class="news-body">
-        <div class="news-meta"><span class="news-tag">スタートアップ</span><span>2026.02.24</span></div>
-        <h3>国内AIスタートアップの資金調達が過去最高を更新</h3>
-        <p>2026年Q1の国内スタートアップ投資動向。注目の領域と今後の展望。</p>
-      </div>
-    </article>
-    <article class="news-card">
-      <div class="news-thumb">💻</div>
-      <div class="news-body">
-        <div class="news-meta"><span class="news-tag">開発</span><span>2026.02.24</span></div>
-        <h3>Rust 2026 Edition — パフォーマンスと安全性の新境地</h3>
-        <p>最新エディションで導入された新機能と、移行のベストプラクティス。</p>
-      </div>
-    </article>
-    <article class="news-card">
-      <div class="news-thumb">📱</div>
-      <div class="news-body">
-        <div class="news-meta"><span class="news-tag">ガジェット</span><span>2026.02.23</span></div>
-        <h3>折りたたみスマホ市場が急成長 — 2026年の注目モデル5選</h3>
-        <p>主要メーカーの最新モデルを比較。価格とスペックの最適バランスは。</p>
-      </div>
-    </article>
-    <article class="news-card">
-      <div class="news-thumb">🔒</div>
-      <div class="news-body">
-        <div class="news-meta"><span class="news-tag">セキュリティ</span><span>2026.02.23</span></div>
-        <h3>ゼロトラスト時代のパスワードレス認証最前線</h3>
-        <p>FIDO2/WebAuthnの普及状況と、企業が今取るべきセキュリティ対策。</p>
-      </div>
-    </article>
-    <article class="news-card">
-      <div class="news-thumb">☁️</div>
-      <div class="news-body">
-        <div class="news-meta"><span class="news-tag">クラウド</span><span>2026.02.22</span></div>
-        <h3>エッジコンピューティングがクラウドの主役に — AWS新サービス解説</h3>
-        <p>低レイテンシーが求められるユースケースとアーキテクチャ設計のポイント。</p>
-      </div>
-    </article>
+  <div class="wrap">
+    <div class="date">2026年3月3日 火曜日</div>
+    <h1>テクノロジーの「なぜ」と「これから」を、毎日わかりやすく。</h1>
+    <p class="lead">スタートアップ、AI、開発ツール、ガジェット。エンジニアとビジネスパーソンのための厳選テック情報。</p>
   </div>
 </section>
 
-<!-- Categories -->
-<section class="section" style="background: #f1f5f9; margin: 0; max-width: none; padding: 3rem 1rem;">
-  <div style="max-width: 1200px; margin: 0 auto;">
-    <h2 class="section-title">📂 カテゴリ</h2>
-    <div class="cat-grid">
-      <div class="cat-card"><div class="cat-icon">🤖</div><h3>AI / 機械学習</h3><p>42 記事</p></div>
-      <div class="cat-card"><div class="cat-icon">💻</div><h3>プログラミング</h3><p>38 記事</p></div>
-      <div class="cat-card"><div class="cat-icon">🚀</div><h3>スタートアップ</h3><p>25 記事</p></div>
-      <div class="cat-card"><div class="cat-icon">📱</div><h3>ガジェット</h3><p>31 記事</p></div>
-      <div class="cat-card"><div class="cat-icon">🔒</div><h3>セキュリティ</h3><p>19 記事</p></div>
-      <div class="cat-card"><div class="cat-icon">☁️</div><h3>クラウド / DevOps</h3><p>27 記事</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- Features -->
-<section class="section">
-  <h2 class="section-title">✨ 選ばれる理由</h2>
-  <div class="features">
-    <div class="feature">
-      <div class="feature-icon">⚡</div>
-      <h3>速報性</h3>
-      <p>AIが24時間ニュースを監視。重要な情報をいち早くキャッチしてお届けします。</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">🎯</div>
-      <h3>厳選キュレーション</h3>
-      <p>専門チームとAIが連携し、本当に価値のある情報だけを厳選。情報過多の時代にノイズをカット。</p>
-    </div>
-    <div class="feature">
-      <div class="feature-icon">📊</div>
-      <h3>深い分析</h3>
-      <p>単なるニュース転載ではなく、背景・影響・今後の展望まで踏み込んだ独自分析を提供。</p>
-    </div>
-  </div>
-</section>
-
-<!-- Testimonials -->
-<section class="section" style="background: #f1f5f9; margin: 0; max-width: none; padding: 3rem 1rem;">
-  <div style="max-width: 1200px; margin: 0 auto;">
-    <h2 class="section-title">💬 ユーザーの声</h2>
-    <div class="testimonials">
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>「毎朝の情報収集がこれ1つで完結。通勤時間にサクッと読めるのが最高です。」</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">T</div>
-          <div><div class="testimonial-name">田中さん</div><div class="testimonial-role">フロントエンドエンジニア</div></div>
+<section class="featured">
+  <div class="wrap">
+    <div class="section-label">Featured</div>
+    <div class="featured-grid">
+      <div class="featured-main">
+        <div class="thumb" style="background:#e8e4de"></div>
+        <h2><a href="https://techcrunch.com/2026/02/27/openai-raises-110b-in-one-of-the-largest-private-funding-rounds-in-history/">OpenAI、史上最大規模の1,100億ドル資金調達を完了 &#8212; Amazon・NVIDIA・SoftBankが出資</a></h2>
+        <p class="excerpt">OpenAIがAmazonから500億ドル、NVIDIAとSoftBankからそれぞれ300億ドルの出資を受け、合計1,100億ドルの資金調達を実施。プレマネーバリュエーションは7,300億ドルに達した。</p>
+      </div>
+      <div class="featured-side">
+        <div class="side-thumb" style="background:#dde3d5"></div>
+        <div>
+          <h3><a href="https://techcrunch.com/2026/03/02/anthropics-claude-reports-widespread-outage/">Anthropic Claudeの大規模障害 &#8212; 「前例のない需要」が原因</a></h3>
+          <div class="meta">AI &middot; 3.02</div>
         </div>
       </div>
-      <div class="testimonial">
-        <div class="stars">★★★★★</div>
-        <p>「AI関連の情報が体系的にまとまっていて、チーム内の技術共有に活用しています。」</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">S</div>
-          <div><div class="testimonial-name">佐藤さん</div><div class="testimonial-role">テックリード</div></div>
-        </div>
-      </div>
-      <div class="testimonial">
-        <div class="stars">★★★★☆</div>
-        <p>「スタートアップの資金調達情報が充実。投資判断の参考にさせていただいてます。」</p>
-        <div class="testimonial-author">
-          <div class="testimonial-avatar">M</div>
-          <div><div class="testimonial-name">松本さん</div><div class="testimonial-role">VC アナリスト</div></div>
+      <div class="featured-side">
+        <div class="side-thumb" style="background:#d5dde3"></div>
+        <div>
+          <h3><a href="https://techcrunch.com/2026/02/27/perplexitys-new-computer-is-another-bet-that-users-need-many-ai-models/">Perplexity、19のAIモデルを統合した自律エージェント「Computer」を発表</a></h3>
+          <div class="meta">AI &middot; 2.27</div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- Newsletter -->
-<section class="section">
-  <div class="newsletter">
-    <h2>📧 ニュースレターに登録</h2>
-    <p>毎週月曜日、厳選テックニュースをお届けします。</p>
-    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('登録ありがとうございます！（デモ）');">
-      <input type="email" placeholder="メールアドレスを入力" required>
-      <button type="submit">無料登録</button>
+<section class="articles">
+  <div class="wrap">
+    <div class="section-label">Latest</div>
+    <ul class="article-list">
+      <li class="article-item">
+        <h3><a href="https://www.cnbc.com/2026/03/03/openai-sam-altman-pentagon-deal-amended-surveillance-limits.html">OpenAI CEO、ペンタゴン契約は「拙速だった」と認め条件修正へ</a></h3>
+        <span class="tag">規制</span>
+        <span class="date">3.03</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://www.technologyreview.com/2026/03/02/1133850/openais-compromise-with-the-pentagon-is-what-anthropic-feared/">OpenAIのペンタゴン「妥協」はAnthropicが恐れた事態そのもの</a></h3>
+        <span class="tag">AI</span>
+        <span class="date">3.02</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://www.apple.com/newsroom/2026/03/apple-introduces-iphone-17e/">Apple、AI機能搭載の新型iPhone 17eを599ドルで発表</a></h3>
+        <span class="tag">ガジェット</span>
+        <span class="date">3.01</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://techcrunch.com/2026/03/01/openai-shares-more-details-about-its-agreement-with-the-pentagon/">OpenAI、ペンタゴンとの機密ネットワーク向けAI提供契約の詳細を公開</a></h3>
+        <span class="tag">規制</span>
+        <span class="date">3.01</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://techcrunch.com/2026/02/28/billion-dollar-infrastructure-deals-ai-boom-data-centers-openai-oracle-nvidia-microsoft-google-meta/">AIブームを支える数十億ドル規模のインフラ投資 &#8212; NVIDIAのファンCEOは4兆ドル規模と予測</a></h3>
+        <span class="tag">インフラ</span>
+        <span class="date">2.28</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/">Anthropic、中国AI企業3社による24,000件の不正アカウントと蒸留攻撃を公表</a></h3>
+        <span class="tag">セキュリティ</span>
+        <span class="date">2.23</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://www.anthropic.com/news/detecting-and-preventing-distillation-attacks">Anthropic蒸留攻撃の検出と防止策を公開 &#8212; 国家安全保障リスクを警告</a></h3>
+        <span class="tag">研究</span>
+        <span class="date">2.26</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://www.axios.com/2026/02/26/anthropic-rejects-pentagon-ai-terms">Anthropic、ペンタゴンの「最終提案」を拒否 &#8212; AI兵器・監視への利用制限を堅持</a></h3>
+        <span class="tag">規制</span>
+        <span class="date">2.26</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://www.cnbc.com/2026/02/25/nvidia-nvda-earnings-report-q4-2026.html">NVIDIA、データセンター事業の売上が前年比75%増の623億ドルを記録</a></h3>
+        <span class="tag">ビジネス</span>
+        <span class="date">2.25</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://gigazine.net/gsc_news/en/20260302-copaw-personal-ai-assistant-open-source">Alibaba、オープンソースのパーソナルAIアシスタント「CoPaw」を公開</a></h3>
+        <span class="tag">開発ツール</span>
+        <span class="date">3.02</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://futurism.com/artificial-intelligence/ars-technica-fires-reporter-ai-quotes">Ars Technica、AIが捏造した引用を掲載した記者を解雇</a></h3>
+        <span class="tag">AI</span>
+        <span class="date">3.01</span>
+      </li>
+      <li class="article-item">
+        <h3><a href="https://gigazine.net/news/20260303-ad-supported-ai-chat-demo/">「広告付きチャットAI」の未来を示すデモ &#8212; OpenAIはChatGPTに広告導入、Anthropicは否定</a></h3>
+        <span class="tag">ビジネス</span>
+        <span class="date">3.03</span>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="columns">
+    <div class="col-main">
+      <div class="section-label">Editor's Note</div>
+      <h2>「読む」だけじゃない、「考える」きっかけを。</h2>
+      <p>テック業界のニュースは毎日大量に流れてきます。TechPulseは、単なるニュース転載ではなく、「なぜそれが重要なのか」「自分の仕事にどう関係するのか」を考えるきっかけになる記事を目指しています。</p>
+      <p>AIが書いた記事のように見える&#8212;&#8212;そんなフィードバックを真摯に受け止め、一つひとつの記事に人間の視点と文脈を込めることを大切にしています。</p>
+    </div>
+    <div class="sidebar">
+      <div class="widget">
+        <div class="widget-title">Popular This Week</div>
+        <ul>
+          <li><a href="https://techcrunch.com/2026/02/27/openai-raises-110b-in-one-of-the-largest-private-funding-rounds-in-history/">OpenAI 1,100億ドル調達の衝撃&#8212;&#8212;AI産業の新フェーズ</a></li>
+          <li><a href="https://techcrunch.com/2026/02/23/anthropic-accuses-chinese-ai-labs-of-mining-claude-as-us-debates-ai-chip-exports/">中国AI企業のClaude蒸留攻撃&#8212;&#8212;安全性の新たな課題</a></li>
+          <li><a href="https://techcrunch.com/2026/02/27/perplexitys-new-computer-is-another-bet-that-users-need-many-ai-models/">Perplexity「Computer」が示すマルチモデルの未来</a></li>
+          <li><a href="https://www.cnbc.com/2026/02/25/nvidia-nvda-earnings-report-q4-2026.html">NVIDIA決算から読むAIインフラ投資の行方</a></li>
+        </ul>
+      </div>
+      <div class="widget">
+        <div class="widget-title">Topics</div>
+        <ul>
+          <li><a href="#">AI / 機械学習</a></li>
+          <li><a href="#">スタートアップ</a></li>
+          <li><a href="#">プログラミング</a></li>
+          <li><a href="#">プロダクトデザイン</a></li>
+          <li><a href="#">キャリア</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="newsletter">
+  <div class="wrap">
+    <h2>Weekly Digest</h2>
+    <p>毎週月曜の朝、先週の重要ニュースをまとめてお届けします。</p>
+    <form class="newsletter-form" onsubmit="event.preventDefault();this.querySelector('button').textContent='登録完了';this.querySelector('input').disabled=true">
+      <input type="email" placeholder="you@example.com" required>
+      <button type="submit">Subscribe</button>
     </form>
   </div>
 </section>
 
-<!-- Footer -->
 <footer class="footer">
-  <div class="footer-inner">
-    <div>
-      <h4>TechPulse</h4>
-      <a href="#">会社概要</a>
-      <a href="#">お問い合わせ</a>
-      <a href="#">採用情報</a>
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>&copy; 2026 TechPulse</div>
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+        <a href="#">RSS</a>
+      </div>
     </div>
-    <div>
-      <h4>カテゴリ</h4>
-      <a href="#">AI / 機械学習</a>
-      <a href="#">プログラミング</a>
-      <a href="#">スタートアップ</a>
-    </div>
-    <div>
-      <h4>サービス</h4>
-      <a href="#">ニュースレター</a>
-      <a href="#">RSS フィード</a>
-      <a href="#">API</a>
-    </div>
-    <div>
-      <h4>法的情報</h4>
-      <a href="#">プライバシーポリシー</a>
-      <a href="#">利用規約</a>
-      <a href="#">特定商取引法</a>
-    </div>
-  </div>
-  <div class="footer-bottom">
-    © 2026 TechPulse. All rights reserved.
   </div>
 </footer>
 
